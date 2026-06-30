@@ -22,17 +22,17 @@ class MyApp extends StatelessWidget {
         // body: HeaderCurvo(),
         // body: HeaderWave(),
         // body: HeaderGradient(),
-        // body: HeaderWithText(title: 'Mi Header'),
+        body: HeaderWithText(title: 'Mi Header'),
         // body: HeaderShouldRepaint(color: Colors.deepPurple),
         // body: CirclePainter(),
         // body: PolygonPainter(),
         // body: PolygonPainterAnimate(),
         // body: DiagonalBoxAnimated(),
-        body: HeaderFooterFAB(
-          position: 60,
-          sizeFAB: 50,
-          function: () => print('Hello world'),
-        ),
+        // body: HeaderFooterFAB(
+        //   position: 60,
+        //   sizeFAB: 50,
+        //   function: () => print('Hello world'),
+        // ),
       ),
     );
   }
