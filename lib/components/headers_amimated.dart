@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dart:math' as math;
 
@@ -80,9 +80,7 @@ class _DiagonalBoxAnimatedState extends State<DiagonalBoxAnimated>
           child: Container(
             height: 400,
             width: 300,
-            child: CustomPaint(
-              painter: _DiagonalBoxPainter(),
-            ),
+            child: CustomPaint(painter: _DiagonalBoxPainter()),
           ),
         ),
       ],
@@ -124,9 +122,7 @@ class HeaderTriangle extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderTrianglePainter(),
-      ),
+      child: CustomPaint(painter: _HeaderTrianglePainter()),
     );
   }
 }
@@ -159,9 +155,7 @@ class HeaderPointed extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderPointedPainter(),
-      ),
+      child: CustomPaint(painter: _HeaderPointedPainter()),
     );
   }
 }
@@ -197,9 +191,7 @@ class HeaderCurvo extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderCurvoPainter(),
-      ),
+      child: CustomPaint(painter: _HeaderCurvoPainter()),
     );
   }
 }
@@ -219,7 +211,11 @@ class _HeaderCurvoPainter extends CustomPainter {
     // Dibujar con el path y el lapiz
     path.lineTo(0, size.height * 0.25);
     path.quadraticBezierTo(
-        size.width * 0.5, size.height * 0.40, size.width, size.height * 0.25);
+      size.width * 0.5,
+      size.height * 0.40,
+      size.width,
+      size.height * 0.25,
+    );
     path.lineTo(size.width, 0);
 
     canvas.drawPath(path, lapiz);
@@ -237,9 +233,7 @@ class HeaderWave extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderWavePainter(),
-      ),
+      child: CustomPaint(painter: _HeaderWavePainter()),
     );
   }
 }
@@ -256,10 +250,18 @@ class _HeaderWavePainter extends CustomPainter {
     final path = new Path();
 
     path.lineTo(0, size.height * 0.30);
-    path.quadraticBezierTo(size.width * 0.25, size.height * 0.40,
-        size.width * 0.5, size.height * 0.30);
     path.quadraticBezierTo(
-        size.width * 0.75, size.height * 0.20, size.width, size.height * 0.30);
+      size.width * 0.25,
+      size.height * 0.40,
+      size.width * 0.5,
+      size.height * 0.30,
+    );
+    path.quadraticBezierTo(
+      size.width * 0.75,
+      size.height * 0.20,
+      size.width,
+      size.height * 0.30,
+    );
     path.lineTo(size.width, 0);
 
     canvas.drawPath(path, paint);
@@ -277,9 +279,7 @@ class HeaderCircle extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderCirclePainter(),
-      ),
+      child: CustomPaint(painter: _HeaderCirclePainter()),
     );
   }
 }
@@ -299,7 +299,11 @@ class _HeaderCirclePainter extends CustomPainter {
     path.lineTo(0, size.height * 0.30);
 
     path.quadraticBezierTo(
-        size.width * 0.5, size.height * 0.15, size.width, size.height * 0.30);
+      size.width * 0.5,
+      size.height * 0.15,
+      size.width,
+      size.height * 0.30,
+    );
     path.lineTo(size.width, size.height * 0.30);
     path.lineTo(size.width, 0);
 
@@ -321,8 +325,11 @@ class HeaderFooterFAB extends StatelessWidget {
   double position;
   VoidCallback function;
 
-  HeaderFooterFAB(
-      {required this.sizeFAB, required this.position, required this.function});
+  HeaderFooterFAB({
+    required this.sizeFAB,
+    required this.position,
+    required this.function,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -338,19 +345,24 @@ class HeaderFooterFAB extends StatelessWidget {
           height: double.infinity,
           width: double.infinity,
           child: CustomPaint(
-            painter:
-                _HeaderFooterFABPainter(sizeFAB: sizeFAB, position: position),
+            painter: _HeaderFooterFABPainter(
+              sizeFAB: sizeFAB,
+              position: position,
+            ),
           ),
         ),
         Positioned(
-          child: LayoutBuilder(builder: (context, constraints) {
-            return Padding(
-              padding: EdgeInsets.only(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return Padding(
+                padding: EdgeInsets.only(
                   top: (constraints.biggest.height * .3) - (sizeFAB / 2),
-                  left: position),
-              child: SizedBox(width: sizeFAB, height: sizeFAB, child: fab),
-            );
-          }),
+                  left: position,
+                ),
+                child: SizedBox(width: sizeFAB, height: sizeFAB, child: fab),
+              );
+            },
+          ),
         ),
       ],
     );
@@ -362,8 +374,11 @@ class _HeaderFooterFABPainter extends CustomPainter {
   double position;
   double padding;
 
-  _HeaderFooterFABPainter(
-      {required this.sizeFAB, required this.position, this.padding = 5});
+  _HeaderFooterFABPainter({
+    required this.sizeFAB,
+    required this.position,
+    this.padding = 5,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -386,11 +401,9 @@ class _HeaderFooterFABPainter extends CustomPainter {
     //     position + sizeFAB,
     //     size.height * 0.30);
     path.arcToPoint(
-        Offset(
-          position + sizeFAB + padding,
-          (size.height * 0.30),
-        ),
-        radius: const Radius.circular(1));
+      Offset(position + sizeFAB + padding, (size.height * 0.30)),
+      radius: const Radius.circular(1),
+    );
 
     path.lineTo(size.width, size.height * 0.30);
     path.lineTo(size.width, 0);

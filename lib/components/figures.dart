@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dart:math' as math;
 
@@ -8,9 +8,7 @@ class CirclePainter extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _CirclePainter(),
-      ),
+      child: CustomPaint(painter: _CirclePainter()),
     );
   }
 }
@@ -29,10 +27,12 @@ class _CirclePainter extends CustomPainter {
     // canvas.drawCircle(center, 50, paint);
 
     var path = Path();
-    path.addOval(Rect.fromCircle(
-      center: Offset(size.width / 2, size.height / 2),
-      radius: 50,
-    ));
+    path.addOval(
+      Rect.fromCircle(
+        center: Offset(size.width / 2, size.height / 2),
+        radius: 50,
+      ),
+    );
     canvas.drawPath(path, paint);
   }
 
@@ -114,9 +114,7 @@ class _PolygonPainterAnimateState extends State<PolygonPainterAnimate>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Polygons'),
-      ),
+      appBar: AppBar(title: Text('Polygons')),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,7 +125,10 @@ class _PolygonPainterAnimateState extends State<PolygonPainterAnimate>
                 builder: (context, snapshot) {
                   return CustomPaint(
                     painter: _PolygonPainter(
-                        _sides, animationSides.value, animationRotation.value),
+                      _sides,
+                      animationSides.value,
+                      animationRotation.value,
+                    ),
                     child: Container(),
                   );
                 },
@@ -163,9 +164,7 @@ class PolygonPainter extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _PolygonPainter(3, 50, 3),
-      ),
+      child: CustomPaint(painter: _PolygonPainter(3, 50, 3)),
     );
   }
 }
@@ -191,8 +190,10 @@ class _PolygonPainter extends CustomPainter {
     Offset center = Offset(size.width / 2, size.height / 2);
 
     // startPoint => (100.0, 0.0)
-    Offset startPoint =
-        Offset(radius * math.cos(radians), radius * math.sin(radians));
+    Offset startPoint = Offset(
+      radius * math.cos(radians),
+      radius * math.sin(radians),
+    );
 
     path.moveTo(startPoint.dx + center.dx, startPoint.dy + center.dy);
 
@@ -212,7 +213,6 @@ class _PolygonPainter extends CustomPainter {
     return true;
   }
 }
-
 
 /*
 import 'dart:ui';

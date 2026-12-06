@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HeaderBox extends StatelessWidget {
   @override
@@ -17,11 +17,12 @@ class HeaderBordesRedondeados extends StatelessWidget {
     return Container(
       height: 300,
       decoration: BoxDecoration(
-          color: Color(0xff615AAB),
-          borderRadius: BorderRadius.only(
-            bottomLeft: Radius.circular(70),
-            bottomRight: Radius.circular(70),
-          )),
+        color: Color(0xff615AAB),
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(70),
+          bottomRight: Radius.circular(70),
+        ),
+      ),
     );
   }
 }
@@ -32,9 +33,7 @@ class DiagonalBox extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _DiagonalBoxPainter(),
-      ),
+      child: CustomPaint(painter: _DiagonalBoxPainter()),
     );
   }
 }
@@ -75,9 +74,7 @@ class HeaderTriangle extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderTrianglePainter(),
-      ),
+      child: CustomPaint(painter: _HeaderTrianglePainter()),
     );
   }
 }
@@ -110,9 +107,7 @@ class HeaderPointed extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderPointedPainter(),
-      ),
+      child: CustomPaint(painter: _HeaderPointedPainter()),
     );
   }
 }
@@ -148,9 +143,7 @@ class HeaderCurvo extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderCurvoPainter(),
-      ),
+      child: CustomPaint(painter: _HeaderCurvoPainter()),
     );
   }
 }
@@ -170,7 +163,11 @@ class _HeaderCurvoPainter extends CustomPainter {
     // Dibujar con el path y el lapiz
     path.lineTo(0, size.height * 0.25);
     path.quadraticBezierTo(
-        size.width * 0.5, size.height * 0.40, size.width, size.height * 0.25);
+      size.width * 0.5,
+      size.height * 0.40,
+      size.width,
+      size.height * 0.25,
+    );
     path.lineTo(size.width, 0);
 
     canvas.drawPath(path, lapiz);
@@ -188,9 +185,7 @@ class HeaderWave extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderWavePainter(),
-      ),
+      child: CustomPaint(painter: _HeaderWavePainter()),
     );
   }
 }
@@ -207,10 +202,18 @@ class _HeaderWavePainter extends CustomPainter {
     final path = new Path();
 
     path.lineTo(0, size.height * 0.30);
-    path.quadraticBezierTo(size.width * 0.25, size.height * 0.40,
-        size.width * 0.5, size.height * 0.30);
     path.quadraticBezierTo(
-        size.width * 0.75, size.height * 0.20, size.width, size.height * 0.30);
+      size.width * 0.25,
+      size.height * 0.40,
+      size.width * 0.5,
+      size.height * 0.30,
+    );
+    path.quadraticBezierTo(
+      size.width * 0.75,
+      size.height * 0.20,
+      size.width,
+      size.height * 0.30,
+    );
     path.lineTo(size.width, 0);
 
     canvas.drawPath(path, paint);
@@ -228,9 +231,7 @@ class HeaderCircle extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderCirclePainter(),
-      ),
+      child: CustomPaint(painter: _HeaderCirclePainter()),
     );
   }
 }
@@ -249,7 +250,11 @@ class _HeaderCirclePainter extends CustomPainter {
     path.lineTo(0, size.height * 0.30);
 
     path.quadraticBezierTo(
-        size.width * 0.5, size.height * 0.15, size.width, size.height * 0.30);
+      size.width * 0.5,
+      size.height * 0.15,
+      size.width,
+      size.height * 0.30,
+    );
     path.lineTo(size.width, size.height * 0.30);
     path.lineTo(size.width, 0);
 
@@ -268,9 +273,7 @@ class HeaderFAB extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderFABPainter(),
-      ),
+      child: CustomPaint(painter: _HeaderFABPainter()),
     );
   }
 }
@@ -309,9 +312,7 @@ class HeaderGradient extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _HeaderGradientPainter(),
-      ),
+      child: CustomPaint(painter: _HeaderGradientPainter()),
     );
   }
 }
@@ -418,9 +419,7 @@ class HeaderShouldRepaint extends StatelessWidget {
     return Container(
       height: double.infinity,
       width: double.infinity,
-      child: CustomPaint(
-        painter: _SmartDiagonalPainter(color: color),
-      ),
+      child: CustomPaint(painter: _SmartDiagonalPainter(color: color)),
     );
   }
 }
